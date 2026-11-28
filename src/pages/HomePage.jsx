@@ -1,5 +1,12 @@
 import { useNavigate } from "react-router-dom";
-import { Moon, Sparkles, SunMedium, Clock3, Wand2 } from "lucide-react";
+import {
+  Moon,
+  Sparkles,
+  SunMedium,
+  Clock3,
+  Wand2,
+  Layers3,
+} from "lucide-react";
 import ReadingMode from "../components/readingMode";
 import CardStack from "../components/cardStack";
 
@@ -47,9 +54,7 @@ export default function Home() {
         <div className="p-2 pb-4 mt-2">
           <div className="flex items-center justify-center md:justify-start gap-2 text-gold-light uppercase md:tracking-[0.22em] mb-4">
             <span className="w-2 h-2 border border-gold rounded-full shadow-2xl shadow-line" />{" "}
-            <span className="text-xs">
-              Um espaço para escutar o invisível
-            </span>
+            <span className="text-xs">Um espaço para escutar o invisível</span>
           </div>
           <h1 className="font-semibold font-playfair leading-12 md:leading-22 text-center md:text-start text-[clamp(52px,5vw,94px)]">
             O que você
@@ -63,24 +68,38 @@ export default function Home() {
             possa caminhar com mais presença.
           </p>
         </div>
-        <CardStack cards={3}/>
+        <CardStack cards={3} />
       </section>
 
-      <section className="flex flex-col md:flex-row items-center justify-between gap-8 md:gap-4 mb-8">
-        <ReadingMode
-          mode={modes.daily}
-          onSelect={() => navigate("/daily-card")}
-        />
+      <section className="max-w-280 w-full flex flex-col p-4">
+        <div className="flex items-center justify-start gap-2 text-gold-light uppercase md:tracking-[0.22em] mb-2">
+          <Layers3 size={14} />
+          <span className="text-xs">Escolha seu ritual</span>
+        </div>
+        <div className="flex flex-col md:flex-row justify-items-start md:justify-between mb-6">
+          <h1 className="text-2xl font-bold text-white md:text-4xl font-playfair text-start">
+            Qual pergunta chegou com você?
+          </h1>
+          <p className="text-sm text-muted mt-2 text-start uppercase">
+            O primeiro passo é a intenção
+          </p>
+        </div>
+        <div className=" flex flex-col md:flex-row items-center justify-center md:justify-between gap-8 md:gap-4 mb-8">
+          <ReadingMode
+            mode={modes.daily}
+            onSelect={() => navigate("/daily-card")}
+          />
 
-        <ReadingMode
-          mode={modes.journey}
-          onSelect={() => startReading("temporal")}
-        />
+          <ReadingMode
+            mode={modes.journey}
+            onSelect={() => startReading("temporal")}
+          />
 
-        <ReadingMode
-          mode={modes.challenge}
-          onSelect={() => startReading("situational")}
-        />
+          <ReadingMode
+            mode={modes.challenge}
+            onSelect={() => startReading("situational")}
+          />
+        </div>
       </section>
     </>
   );

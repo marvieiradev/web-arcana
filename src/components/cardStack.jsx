@@ -6,7 +6,7 @@ export default function CardStack({ cards }) {
 
   return (
     <div
-      className="relative min-h-95 md:min-h-125 grid place-items-center"
+      className="relative min-h-95 md:min-h-100 grid place-items-center"
       aria-label="Monte de cartas ornamental"
     >
       <div className="absolute border border-purple/50 rounded-[50%] -rotate-23 w-67 h-51 md:w-98 md:h-73 shadow-2xl shadow-purple/50" />
