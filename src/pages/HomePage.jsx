@@ -1,7 +1,5 @@
 import { useNavigate } from "react-router-dom";
 import {
-  Moon,
-  Sparkles,
   SunMedium,
   Clock3,
   Wand2,
@@ -87,7 +85,7 @@ export default function Home() {
         <div className=" flex flex-col md:flex-row items-center justify-center md:justify-between gap-8 md:gap-4 mb-8">
           <ReadingMode
             mode={modes.daily}
-            onSelect={() => navigate("/daily-card")}
+            onSelect={() => startReading("diary")}
           />
 
           <ReadingMode

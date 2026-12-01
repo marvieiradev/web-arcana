@@ -41,7 +41,7 @@ export default function ReadingSynthesis({ data, quantity, readType }) {
                 <div className="flex flex-col bg-night/50 border border-gold/50 mb-2 p-2">
                   <div className="flex items-center gap-2">
                     <img
-                      src={isRevealed ? card.imageCard : "cards/CardBack.webp"}
+                      src={isRevealed && allRevealed ? card.imageCard : "cards/CardBack.webp"}
                       alt="Carta"
                       className="h-20 w-12"
                     />
@@ -50,10 +50,10 @@ export default function ReadingSynthesis({ data, quantity, readType }) {
                         {readType.cardTitles[index]}
                       </span>
                       <span className="text-md md:text-lg font-playfair text-text">
-                        {isRevealed ? card.nome : "Carta em silêncio"}
+                        {isRevealed && allRevealed ? card.nome : "Carta em silêncio"}
                       </span>
                       <span className="text-xs md:text-sm text-muted">
-                        {isRevealed
+                        {isRevealed && allRevealed
                           ? `${card.palavrasChave[0]} · ${card.palavrasChave[1]} · ${card.palavrasChave[2]}`
                           : "Toque para revelar"}
                       </span>

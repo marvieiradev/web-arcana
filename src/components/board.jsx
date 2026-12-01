@@ -31,10 +31,6 @@ const HIDDEN_CARD = {
   message: "Clique para revelar.",
 };
 
-const READING_ICONS = [Zap, Sparkles, CircleHelp];
-
-console.log(READING_ICONS);
-
 export default function Board({ type, data }) {
   const [revealedCount, setRevealedCount] = useState(0);
   const [isShuffling, setIsShuffling] = useState(true);
@@ -117,10 +113,10 @@ export default function Board({ type, data }) {
                       }
                     }}
                     className={`flex flex-col items-center justify-center gap-2 ${
-                      isNext ? "cursor-pointer" : ""
+                      isNext ? "cursor-pointer" : "cursor-not-allowed"
                     }`}
                   >
-                    <span className="mt-8 -mb-4 uppercase text-xs md:text-sm text-gold/90">
+                    <span className="mt-8 md:-mb-4 uppercase text-xs md:text-sm text-gold/90">
                       {readType.cardTitles[index] || `Carta ${index + 1}`}
                     </span>
                     <div className="perspective-midrange">
