@@ -1,9 +1,11 @@
-import { useState } from "react";
+import { useState} from "react";
+import { useNavigate } from "react-router-dom";
 import { Link } from "react-router-dom";
 import { Volume2, VolumeX, CircleHelp } from "lucide-react";
 
 export default function Header() {
   const [soundOn, setSoundOn] = useState(true);
+  const navigate = useNavigate();
 
   return (
     <div className="w-full flex items-center justify-center min-h-18 bg-obsidian mx-auto px-4 py-2 border-b border-line pb-2">
@@ -45,6 +47,7 @@ export default function Header() {
           <button
             className="hover:text-gold-light cursor-pointer"
             aria-label="Sobre o Arcana"
+            onClick={() => navigate("/all-cards")}
           >
             <CircleHelp size={18} />
           </button>
