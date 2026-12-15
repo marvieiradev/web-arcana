@@ -2,7 +2,6 @@ import { useNavigate } from "react-router-dom";
 import Board from "../components/board";
 import { useLocation } from "react-router-dom";
 import { ARCANOS } from "../data/arcanos.js";
-import { useState } from "react";
 
 export default function Reading() {
   const navigate = useNavigate();

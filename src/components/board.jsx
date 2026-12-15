@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import Shuffle from "./shuffle";
 import { Link } from "react-router-dom";
-import { Eye, RotateCcw, Sparkles, Zap, CircleHelp } from "lucide-react";
+import { Eye, RotateCcw } from "lucide-react";
 import ReadingSynthesis from "./readingSynthesis";
 
 const READ_TYPES = [
